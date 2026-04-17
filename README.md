@@ -1,13 +1,13 @@
 # Improving the Reliability of Tool-Augmented LLM Agents for Manufacturing Data Analysis
 
-This repository contains the code, datasets, and evaluation setup for an MSc Data Science dissertation project on improving the reliability of a tool-augmented large language model agent for structured manufacturing data analysis.
+This repository contains the code, data, and evaluation setup for an MSc Data Science dissertation project on improving the reliability of a tool-augmented large language model agent for structured manufacturing data analysis.
 
 The project focuses on a Python-based analytical workflow that uses a hosted NVIDIA model together with schema inspection, database querying, clarification handling, and chart generation. The main aim is to reduce reliability problems such as weak schema matching, wrong analytical routing, unnecessary clarification, and poor final answer formation.
 
-## Repository Structure
+## Project Structure
 
 ```text
-EKTA_DISSERTATION/
+llm-reliability-manufacturing-analysis/
 │
 ├── app/
 │   ├── agent.py
@@ -28,33 +28,30 @@ EKTA_DISSERTATION/
 │   ├── manufacturing_6G_dataset.csv
 │   └── manufacturing_6G_dataset.db
 │
-├── QA/
-│   └── my_QA_dataset.xlsx
-│
 ├── requirements.txt
-├── .env
+├── .gitignore
 └── README.md
 ```
 
-## Main Files
+## Main Components
 
 ### `app/app.py`
 Main application entry point for the analytical system.
 
 ### `app/agent.py`
-Core logic for question handling, routing, schema-aware processing, and final answer generation.
+Core logic for question handling, tool routing, schema use, clarification handling, and final answer generation.
 
 ### `app/bot.py`
 Handles model interaction and the reasoning flow used by the agent.
 
 ### `app/nvidia_client.py`
-Connects the project to NVIDIA's hosted API.
+Connects the project to NVIDIA’s hosted API.
 
 ### `app/tools.py`
-Contains tool functions such as database querying and chart support.
+Contains analytical tools such as query execution and chart support.
 
 ### `app/utils.py`
-Contains helper functions for schema handling, clarification logic, and other workflow support.
+Contains helper functions for schema handling, clarification logic, and related utilities.
 
 ### `app/evaluate_current_system.py`
 Runs the hidden benchmark evaluation and produces summary metrics.
@@ -62,8 +59,11 @@ Runs the hidden benchmark evaluation and produces summary metrics.
 ### `data/`
 Contains the manufacturing datasets in CSV and SQLite database form.
 
-### `QA/my_QA_dataset.xlsx`
-Contains the hidden question-answer benchmark used for evaluation. The model is not given access to the benchmark answers during execution. The answers are used only by the evaluation script after the model response has been produced.
+## Benchmark and Evaluation Data
+
+The evaluation uses a hidden QA benchmark workbook stored locally during testing. This file is not included in the public repository because the expected answers are used only by the evaluation script after the model response has been produced.
+
+The model is given only the question text during evaluation. The benchmark answers remain outside the runtime workflow so that the evaluation remains fair.
 
 ## Environment Setup
 
@@ -79,27 +79,31 @@ pip install -r requirements.txt
 
 ## API Key Setup
 
-Create a `.env` file in the project root and add your NVIDIA API key:
+Create a local `.env` file in the project root and add your NVIDIA API key:
 
 ```env
 NVIDIA_API_KEY=your_api_key_here
 ```
 
-Do not upload the `.env` file to GitHub.
+The `.env` file is required for local execution but is not included in this repository.
 
 ## Running the Application
 
-Run the main application with Streamlit:
+If the application is run through Streamlit, use:
 
 ```powershell
 streamlit run app/app.py
 ```
 
+If the project is set up to run directly with Python, use:
+
+```powershell
+python app/app.py
+```
+
 ## Running the Evaluation
 
-The benchmark evaluation script reads questions from the QA workbook, sends only the question text to the model, compares the returned answer against the hidden expected answer, and records the results.
-
-Run:
+Run the evaluation script locally after placing the hidden QA benchmark file in the expected location:
 
 ```powershell
 python app/evaluate_current_system.py
