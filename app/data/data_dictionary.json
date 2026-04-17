@@ -1,0 +1,12 @@
+{
+  "ai4i2020.csv": {
+    "table_name": "ai4i2020",
+    "db_path": "E:\\Ekta_Dissertation\\app\\data\\ai4i2020.db",
+    "description_full": ""
+  },
+  "manufacturing_6G_dataset.csv": {
+    "table_name": "manufacturing_6g_dataset",
+    "db_path": "E:\\Ekta_Dissertation\\app\\data\\manufacturing_6g_dataset.db",
+    "description_full": ""
+  }
+}

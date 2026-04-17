@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+evaluation_results.xlsx
+QA/my_QA_dataset.xlsx

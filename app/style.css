@@ -1,0 +1,21 @@
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 48px;
+    border-radius: 10px;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}

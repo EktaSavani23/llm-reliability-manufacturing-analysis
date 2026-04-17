@@ -1,0 +1,18 @@
+{
+  "ai4i2020.csv": {
+    "csv_path": "E:\\Ekta_Dissertation\\data\\ai4i2020.csv",
+    "db_path": "E:\\Ekta_Dissertation\\data\\ai4i2020.db",
+    "table_name": "ai4i2020",
+    "table_info": "CREATE TABLE \"ai4i2020\" (\n\"UDI\" INTEGER,\n  \"Product ID\" TEXT,\n  \"Type\" TEXT,\n  \"Air temperature [K]\" REAL,\n  \"Process temperature [K]\" REAL,\n  \"Rotational speed [rpm]\" INTEGER,\n  \"Torque [Nm]\" REAL,\n  \"Tool wear [min]\" INTEGER,\n  \"Machine failure\" INTEGER,\n  \"TWF\" INTEGER,\n  \"HDF\" INTEGER,\n  \"PWF\" INTEGER,\n  \"OSF\" INTEGER,\n  \"RNF\" INTEGER\n)",
+    "description_full": "",
+    "description_summary": ""
+  },
+  "manufacturing_6G_dataset.csv": {
+    "csv_path": "E:\\Ekta_Dissertation\\data\\manufacturing_6G_dataset.csv",
+    "db_path": "E:\\Ekta_Dissertation\\data\\manufacturing_6G_dataset.db",
+    "table_name": "manufacturing_6G_dataset",
+    "table_info": "CREATE TABLE \"manufacturing_6G_dataset\" (\n\"Timestamp\" TEXT,\n  \"Machine_ID\" INTEGER,\n  \"Operation_Mode\" TEXT,\n  \"Temperature_C\" REAL,\n  \"Vibration_Hz\" REAL,\n  \"Power_Consumption_kW\" REAL,\n  \"Network_Latency_ms\" REAL,\n  \"Packet_Loss_%\" REAL,\n  \"Quality_Control_Defect_Rate_%\" REAL,\n  \"Production_Speed_units_per_hr\" REAL,\n  \"Predictive_Maintenance_Score\" REAL,\n  \"Error_Rate_%\" REAL,\n  \"Efficiency_Status\" TEXT\n)",
+    "description_full": "",
+    "description_summary": ""
+  }
+}
